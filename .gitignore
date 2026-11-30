@@ -15,11 +15,4 @@ temp.log
 temp.errors
 *.ini
 .d/
-firmware/
-static/
-Makefile
-common.mk
-include/fmt
-include/lemlib
-include/liblvgl
-include/pros
+

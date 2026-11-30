@@ -1,0 +1,147 @@
+/* Lower 2-bar while driving.
+    motor2bar.move_absolute(1, 90);
+
+    pros::delay(100);
+
+    chassis.waitUntilDone();
+    if (autonWatchExpired.load()) return;
+
+    // ============================================================
+    // STEP 6 - TURN TOWARD SCORING POSITION
+    // Heading: 6 degrees
+    // Timeout: 1000 ms
+    // ============================================================
+
+    chassis.turnToHeading(
+        10, 1000,
+        {.maxSpeed = 60}
+    );
+
+    chassis.waitUntilDone();
+    if (autonWatchExpired.load()) return;
+
+    // ============================================================
+    // STEP 7 - DRIVE FORWARD AND SCORE
+    // Target: (12, 8)
+    // Timeout: 1000 ms
+    // ============================================================
+
+    chassis.moveToPoint(
+        14, 8, 1000,
+        {.forwards = true,
+         .maxSpeed = 60}
+    );
+
+    chassis.waitUntilDone();
+    if (autonWatchExpired.load()) return;
+
+    // Open claw to release game object.
+    claw.set_value(false);
+
+    pros::delay(100);
+    if (autonWatchExpired.load()) return;
+
+    // ============================================================
+    // STEP 8 - REVERSE AWAY FROM SCORING POSITION
+    // Target: (9, -20)
+    // Timeout: 1000 ms
+    // Async: true
+    // ============================================================
+
+    chassis.moveToPoint(
+        9, -20, 1000,
+        {.forwards = false,
+         .maxSpeed = 80},
+        true
+    );
+
+    // Wait 500 ms before raising 2-bar.
+    pros::delay(500);
+    if (autonWatchExpired.load()) return;
+
+    // Raise 2-bar while robot finishes reversing.
+    motor2bar.move_absolute(700, 72);
+
+    chassis.waitUntilDone();
+    if (autonWatchExpired.load()) return;
+
+    // ============================================================
+    // STEP 9 - TURN TOWARD MIDFIELD
+    // Heading: 55 degrees
+    // Timeout: 1000 ms
+    // ============================================================
+
+    chassis.turnToHeading(
+        55, 1000,
+        {.maxSpeed = 60}
+    );
+
+    chassis.waitUntilDone();
+    if (autonWatchExpired.load()) return;
+
+    // ============================================================
+    // STEP 10 - DRIVE BACKWARD TO MIDFIELD
+    // Target: (-42, -42)
+    // Timeout: 5000 ms
+    // Early exit: 5 inches
+    // Async: true
+    // ============================================================
+
+    chassis.moveToPoint(
+        -45, -45, 5000,
+        {.forwards = false,
+         .maxSpeed = 80,
+         .minSpeed = 50,
+         .earlyExitRange = 5},
+        true
+    );
+
+    // Raise both lift motors while driving.
+    leftLift.move_absolute(490, 90);
+    rightLift.move_absolute(490, 90);
+
+    chassis.waitUntilDone();
+    if (autonWatchExpired.load()) return;
+
+    // ============================================================
+    // STEP 11 - TURN TO FINAL PICKUP HEADING
+    // Heading: 105 degrees
+    // Timeout: 1000 ms
+    // ============================================================
+
+    chassis.turnToHeading(
+        120, 1000,
+        {.maxSpeed = 60}
+    );
+
+    chassis.waitUntilDone();
+    if (autonWatchExpired.load()) return;
+
+    // ============================================================
+    // STEP 12 - RESET ODOMETRY AND DRIVE TO FINAL PICKUP
+    // Target: (0, -50)
+    // Timeout: 2500 ms
+    // ============================================================
+
+    chassis.setPose(0, 0, 0);
+
+    chassis.moveToPoint(
+        0, -50, 2500,
+        {.forwards = false,
+         .maxSpeed = 70,
+         .minSpeed = 60}
+    );
+
+    chassis.waitUntilDone();
+    claw.set_value(true);
+    if (autonWatchExpired.load()) return;
+
+    // ============================================================
+    // STEP 13 - CLOSE CLAW
+    // ============================================================
+
+
+    // ============================================================
+    // END OF RED LEFT AUTONOMOUS
+    // ============================================================
+    */
