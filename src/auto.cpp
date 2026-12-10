@@ -440,6 +440,18 @@ void runRedRightAuton(bool autonToggleEnabled) {
     // Reset odometry to starting position.
     chassis.setPose(0, 0, 0);
 
+    chassis.moveToPoint(
+        0, 15, 10000,
+        {.forwards = true,
+         .maxSpeed = 80,
+         .minSpeed = 10}
+    );
+
+    chassis.waitUntilDone();
+
+
+    /*
+
     // Hold 2-bar position when stopped.
     motor2bar.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
@@ -450,12 +462,8 @@ void runRedRightAuton(bool autonToggleEnabled) {
     // Timeout: 1200 ms
     // ============================================================
 
-    chassis.moveToPoint(
-        0, -13.3, 1200,
-        {.forwards = false,
-         .maxSpeed = 80,
-         .minSpeed = 60}
-    );
+    
+
 
     chassis.waitUntilDone();
     if (autonWatchExpired.load()) return;
@@ -681,6 +689,9 @@ void runRedRightAuton(bool autonToggleEnabled) {
     // ============================================================
     // END OF RED RIGHT AUTONOMOUS
     // ============================================================
+
+
+    */
 }
 
 
@@ -693,13 +704,22 @@ void runBlueLeftAuton(bool autonToggleEnabled) {
         // ============================================================
     // SKILLS AUTONOMOUS - TIMED MOTOR CONTROL
     // ============================================================
+    chassis.setPose(0, 0, 0);
 
     // ============================================================
     // STEP 1 - DRIVE BACKWARD TO FIRST PICKUP
     // Power: 50%
     // Time: 300 ms
     // ============================================================
+    chassis.moveToPoint(
+        0, 15, 12000,
+        {.forwards = false,
+         .maxSpeed = 80,
+         .minSpeed = 10}
+    );
+    chassis.waitUntilDone();
 
+    /*
     spinMotorSigned(leftTop, -50);
     spinMotorSigned(leftBottom, -50);
     spinMotorSigned(backLeft, -50);
@@ -784,8 +804,8 @@ void runBlueLeftAuton(bool autonToggleEnabled) {
     // STEP 4 - RAISE LIFT AND 2-BAR (This controls how high the lift will be to drop pin)
     // ============================================================
 
-    leftLift.move_absolute(505, 95);
-    rightLift.move_absolute(505, 95);
+    leftLift.move_absolute(495, 95);
+    rightLift.move_absolute(495, 95);
 
     // ============================================================
     // STEP 5 - TURN TOWARD SECOND PICKUP
@@ -851,6 +871,7 @@ void runBlueLeftAuton(bool autonToggleEnabled) {
     leftLift.move_absolute(0, 95);
     rightLift.move_absolute(0, 95);
     (void)autonToggleEnabled;
+    */
 }
 
 void runBlueLeft2MidAuton(bool autonToggleEnabled) {

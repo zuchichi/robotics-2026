@@ -74,12 +74,12 @@ lemlib::Drivetrain drivetrain(
 );
 
 lemlib::ControllerSettings linear_controller(
-    6, 0.50, 15, 1.0,
+    3.2, 0, 0, 1.0,
     0.5, 100, 1.5, 300, 0
 );
 
 lemlib::ControllerSettings angular_controller(
-    3.25, 0.0001, 18.0, 1.0,
+    0, 0, 0, 1.0,
     1.5, 50, 3, 300, 0
 );
 
